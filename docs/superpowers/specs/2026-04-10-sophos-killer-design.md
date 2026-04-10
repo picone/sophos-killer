@@ -32,7 +32,7 @@ not in `homebrew/core`.
 
 Use a simple shell script as the runtime program. The script loops forever, once
 per second, searching for processes with the exact executable name
-`com.sophos.endpoint.scanextension` and terminating any matches.
+`com.sophos.endpoint.scanextension` and force-killing any matches.
 
 The Homebrew formula installs that script as the `sophos-killer` executable. The
 formula defines a Homebrew service with `require_root true` so Homebrew prompts
@@ -46,9 +46,8 @@ The script should use macOS system tools only:
 
 - `/usr/bin/pgrep -x com.sophos.endpoint.scanextension` to find exact-name
   matches.
-- `/bin/kill` to request graceful termination.
-- Optionally `/bin/kill -9` for PIDs that are still alive shortly after the
-  graceful signal.
+- `/bin/kill -9` to force-kill every matching PID. The script must not attempt a
+  graceful termination first.
 - `/bin/sleep 1` between iterations.
 
 No external Homebrew runtime dependencies are needed.
@@ -80,8 +79,8 @@ fixture commands or temporary helper scripts to verify:
 
 - The default target process name is `com.sophos.endpoint.scanextension`.
 - The default interval is one second.
-- A matching PID receives a graceful kill request.
-- The force-kill path only runs for PIDs still reported alive.
+- A matching PID receives a `kill -9` request.
+- No graceful kill request is issued before `kill -9`.
 - A single-iteration mode exists for tests and manual verification.
 
 Formula verification should include Homebrew syntax/audit checks where possible
