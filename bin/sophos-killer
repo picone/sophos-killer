@@ -1,0 +1,48 @@
+#!/bin/sh
+set -u
+
+TARGET_PROCESS="${SOPHOS_KILLER_TARGET:-com.sophos.endpoint.scanextension}"
+INTERVAL="${SOPHOS_KILLER_INTERVAL:-1}"
+PGREP_BIN="${SOPHOS_KILLER_PGREP:-/usr/bin/pgrep}"
+KILL_BIN="${SOPHOS_KILLER_KILL:-/bin/kill}"
+SLEEP_BIN="${SOPHOS_KILLER_SLEEP:-/bin/sleep}"
+DATE_BIN="${SOPHOS_KILLER_DATE:-/bin/date}"
+RUN_ONCE="${SOPHOS_KILLER_RUN_ONCE:-0}"
+
+timestamp() {
+  "$DATE_BIN" '+%Y-%m-%dT%H:%M:%S%z'
+}
+
+log() {
+  printf '%s %s\n' "$(timestamp)" "$*"
+}
+
+kill_matches() {
+  pids=$("$PGREP_BIN" -x "$TARGET_PROCESS" 2>/dev/null || true)
+  [ -n "$pids" ] || return 0
+
+  for pid in $pids; do
+    log "force-killing target=${TARGET_PROCESS} pid=${pid}"
+    "$KILL_BIN" -9 "$pid" || log "failed force-killing target=${TARGET_PROCESS} pid=${pid}"
+  done
+}
+
+stop() {
+  log "stopping target=${TARGET_PROCESS}"
+  exit 0
+}
+
+trap stop INT TERM
+
+log "starting target=${TARGET_PROCESS} interval=${INTERVAL}s"
+
+while :; do
+  kill_matches
+
+  if [ "$RUN_ONCE" = "1" ]; then
+    log "single-iteration complete target=${TARGET_PROCESS}"
+    exit 0
+  fi
+
+  "$SLEEP_BIN" "$INTERVAL"
+done
