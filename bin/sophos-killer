@@ -18,7 +18,16 @@ log() {
 }
 
 kill_matches() {
-  pids=$("$PGREP_BIN" -x "$TARGET_PROCESS" 2>/dev/null || true)
+  pids=$("$PGREP_BIN" -x "$TARGET_PROCESS" 2>/dev/null)
+  status=$?
+  if [ "$status" -eq 1 ]; then
+    return 0
+  fi
+  if [ "$status" -ne 0 ]; then
+    log "pgrep failed target=${TARGET_PROCESS} status=${status}"
+    exit "$status"
+  fi
+
   [ -n "$pids" ] || return 0
 
   for pid in $pids; do
@@ -45,4 +54,9 @@ while :; do
   fi
 
   "$SLEEP_BIN" "$INTERVAL"
+  status=$?
+  if [ "$status" -ne 0 ]; then
+    log "sleep failed interval=${INTERVAL} status=${status}"
+    exit "$status"
+  fi
 done
