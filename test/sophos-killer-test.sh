@@ -17,6 +17,7 @@ pass() {
 assert_file_equals() {
   file=$1
   expected=$2
+  [ -f "$file" ] || fail "expected $file to exist"
   actual=$(cat "$file")
   [ "$actual" = "$expected" ] || fail "expected $file to contain [$expected], got [$actual]"
 }
@@ -77,6 +78,7 @@ assert_file_equals "$KILL_ARGS" "-9 123
 [ ! -f "$SLEEP_ARGS" ] || fail "single-iteration mode should exit before sleeping"
 
 assert_contains "$STDOUT" "starting target=com.sophos.endpoint.scanextension interval=1s"
+assert_contains "$STDOUT" "2026-04-10T00:00:00+0800"
 assert_contains "$STDOUT" "force-killing target=com.sophos.endpoint.scanextension pid=123"
 assert_contains "$STDOUT" "force-killing target=com.sophos.endpoint.scanextension pid=456"
 assert_contains "$STDOUT" "single-iteration complete target=com.sophos.endpoint.scanextension"
