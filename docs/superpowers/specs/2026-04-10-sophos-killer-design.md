@@ -12,7 +12,7 @@ privileges.
 The intended install and service flow is:
 
 ```sh
-brew tap picone/sophos-killer
+brew tap picone/sophos-killer https://github.com/picone/sophos-killer
 brew install sophos-killer
 sudo brew services start sophos-killer
 ```
@@ -26,7 +26,8 @@ brew upgrade sophos-killer
 ```
 
 The first `brew tap` step is required because the formula is hosted in this tap,
-not in `homebrew/core`.
+not in `homebrew/core`. The explicit GitHub URL avoids Homebrew's one-argument
+tap shortcut, which would look for `picone/homebrew-sophos-killer`.
 
 ## Architecture
 
