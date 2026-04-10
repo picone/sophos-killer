@@ -1,0 +1,95 @@
+# Sophos Killer Design
+
+## Goal
+
+Create a minimal macOS utility that continuously terminates the
+`com.sophos.endpoint.scanextension` process. The tool should be installed with
+Homebrew from this tap and run persistently through `brew services` with root
+privileges.
+
+## User Experience
+
+The intended install and service flow is:
+
+```sh
+brew tap picone/sophos-killer
+brew install sophos-killer
+sudo brew services start sophos-killer
+```
+
+Operational commands should also be documented:
+
+```sh
+sudo brew services stop sophos-killer
+sudo brew services restart sophos-killer
+brew upgrade sophos-killer
+```
+
+The first `brew tap` step is required because the formula is hosted in this tap,
+not in `homebrew/core`.
+
+## Architecture
+
+Use a simple shell script as the runtime program. The script loops forever, once
+per second, searching for processes with the exact executable name
+`com.sophos.endpoint.scanextension` and terminating any matches.
+
+The Homebrew formula installs that script as the `sophos-killer` executable. The
+formula defines a Homebrew service with `require_root true` so Homebrew prompts
+users toward `sudo brew services start sophos-killer`. The service runs the
+installed executable from Homebrew's stable `opt_bin` path and uses
+`keep_alive true` so launchd restarts it if it exits unexpectedly.
+
+## Process Handling
+
+The script should use macOS system tools only:
+
+- `/usr/bin/pgrep -x com.sophos.endpoint.scanextension` to find exact-name
+  matches.
+- `/bin/kill` to request graceful termination.
+- Optionally `/bin/kill -9` for PIDs that are still alive shortly after the
+  graceful signal.
+- `/bin/sleep 1` between iterations.
+
+No external Homebrew runtime dependencies are needed.
+
+## Logging
+
+The script should print concise timestamped messages only when it finds and
+attempts to terminate matching processes, plus startup/shutdown messages. The
+Homebrew service should route stdout and stderr to files under Homebrew's
+`var/log` directory so service behavior can be inspected without adding a
+custom logging system.
+
+## Files
+
+The implementation will create:
+
+- `bin/sophos-killer` for the runtime shell script.
+- `Formula/sophos-killer.rb` for the Homebrew tap formula.
+- `README.md` for install, service, logs, and uninstall instructions.
+- `test/sophos-killer-test.sh` for safe shell-level behavior tests that do not
+  target real Sophos processes.
+
+## Testing And Verification
+
+Testing should avoid killing real Sophos processes during development. The shell
+script should be structured so the process lookup, kill command, and sleep
+command can be overridden by environment variables in tests. Tests can then use
+fixture commands or temporary helper scripts to verify:
+
+- The default target process name is `com.sophos.endpoint.scanextension`.
+- The default interval is one second.
+- A matching PID receives a graceful kill request.
+- The force-kill path only runs for PIDs still reported alive.
+- A single-iteration mode exists for tests and manual verification.
+
+Formula verification should include Homebrew syntax/audit checks where possible
+and a formula test that exercises the installed executable in a safe mode rather
+than killing real processes.
+
+## Scope
+
+This design intentionally excludes a compiled daemon, configuration files,
+interactive UI, process allowlists, and automatic tap publication. Those can be
+added later if the utility grows beyond a simple kill loop.
