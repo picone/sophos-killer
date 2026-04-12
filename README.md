@@ -40,7 +40,7 @@ sudo brew services restart sophos-killer
 Check service state with:
 
 ```sh
-brew services list
+sudo brew services list
 ```
 
 ## Logs
