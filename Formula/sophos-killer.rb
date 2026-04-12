@@ -3,7 +3,9 @@
 class SophosKiller < Formula
   desc "Force-kill the Sophos Endpoint scan extension"
   homepage "https://github.com/picone/sophos-killer"
-  url "https://github.com/picone/sophos-killer.git", branch: "main"
+  url "https://github.com/picone/sophos-killer.git",
+      branch: "main",
+      revision: "c378b94d1cce1678eaa37b82212d883bfac64297"
   version "0.1.0"
   license "MIT"
 
