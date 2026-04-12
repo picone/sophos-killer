@@ -5,8 +5,8 @@ class SophosKiller < Formula
   homepage "https://github.com/picone/sophos-killer"
   url "https://github.com/picone/sophos-killer.git",
       branch:   "main",
-      revision: "c378b94d1cce1678eaa37b82212d883bfac64297"
-  version "0.1.0"
+      revision: "18d2945e0aff4206e8db2d15e52a50d29edb1b61"
+  version "0.1.1"
   license "MIT"
 
   def install
@@ -24,12 +24,14 @@ class SophosKiller < Formula
 
   test do
     pgrep = testpath/"pgrep"
+    pgrep_log = testpath/"pgrep.log"
     kill = testpath/"kill"
     date = testpath/"date"
     kill_log = testpath/"kill.log"
 
     pgrep.write <<~SH
       #!/bin/sh
+      printf '%s\\n' "\\$*" > "#{pgrep_log}"
       printf '4242\\n'
     SH
 
@@ -54,6 +56,7 @@ class SophosKiller < Formula
       system bin/"sophos-killer"
     end
 
+    assert_equal "-f -x com\\\\.sophos\\\\.endpoint\\\\.scanextension\n", pgrep_log.read
     assert_equal "-9 4242\n", kill_log.read
   end
 end
