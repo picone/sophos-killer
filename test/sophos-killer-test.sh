@@ -88,7 +88,7 @@ SH
   SOPHOS_KILLER_TEST_SLEEP_ARGS="$SLEEP_ARGS" \
   "$SCRIPT" >"$STDOUT"
 
-  assert_file_equals "$PGREP_ARGS" "-f com\\.sophos\\.endpoint\\.scanextension"
+  assert_file_equals "$PGREP_ARGS" "-f -x com\\.sophos\\.endpoint\\.scanextension"
   assert_file_equals "$KILL_ARGS" "-9 123
 -9 456"
   [ ! -f "$SLEEP_ARGS" ] || fail "single-iteration mode should exit before sleeping"
@@ -141,7 +141,7 @@ SH
   fi
 
   [ "$status" -eq 2 ] || fail "expected exit 2 from pgrep failure, got $status"
-  assert_file_equals "$PGREP_ARGS" "-f com\\.sophos\\.endpoint\\.scanextension"
+  assert_file_equals "$PGREP_ARGS" "-f -x com\\.sophos\\.endpoint\\.scanextension"
   [ ! -f "$KILL_ARGS" ] || fail "pgrep failure should not reach kill"
   [ ! -f "$SLEEP_ARGS" ] || fail "pgrep failure should not reach sleep"
   assert_contains "$STDOUT" "pgrep failed target=com.sophos.endpoint.scanextension status=2"
@@ -205,7 +205,7 @@ SH
     status=$?
   fi
   [ "$status" -eq 64 ] || fail "expected exit 64 from sleep failure, got $status"
-  assert_file_equals "$PGREP_ARGS" "-f com\\.sophos\\.endpoint\\.scanextension"
+  assert_file_equals "$PGREP_ARGS" "-f -x com\\.sophos\\.endpoint\\.scanextension"
   assert_file_equals "$SLEEP_ARGS" "1"
   assert_contains "$STDOUT" "sleep failed interval=1 status=64"
 

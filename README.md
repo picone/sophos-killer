@@ -3,7 +3,7 @@
 Minimal macOS helper that force-kills `com.sophos.endpoint.scanextension`.
 
 The service is intentionally blunt: it checks once per second and sends
-`kill -9` to every process whose full argument list matches the literal
+`kill -9` to every process whose full argument list exactly matches the literal
 `com.sophos.endpoint.scanextension` bundle identifier.
 
 ## Install

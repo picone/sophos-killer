@@ -23,7 +23,7 @@ escaped_target_process() {
 
 kill_matches() {
   escaped_target=$(escaped_target_process)
-  pids=$("$PGREP_BIN" -f "$escaped_target" 2>/dev/null)
+  pids=$("$PGREP_BIN" -f -x "$escaped_target" 2>/dev/null)
   status=$?
   if [ "$status" -eq 1 ]; then
     return 0
