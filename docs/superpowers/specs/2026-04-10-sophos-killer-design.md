@@ -13,16 +13,16 @@ The intended install and service flow is:
 
 ```sh
 brew tap picone/sophos-killer https://github.com/picone/sophos-killer
-brew install sophos-killer
-sudo brew services start sophos-killer
+brew install picone/sophos-killer/sophos-killer
+sudo brew services start picone/sophos-killer/sophos-killer
 ```
 
 Operational commands should also be documented:
 
 ```sh
-sudo brew services stop sophos-killer
-sudo brew services restart sophos-killer
-brew upgrade sophos-killer
+sudo brew services stop picone/sophos-killer/sophos-killer
+sudo brew services restart picone/sophos-killer/sophos-killer
+brew upgrade picone/sophos-killer/sophos-killer
 ```
 
 The first `brew tap` step is required because the formula is hosted in this tap,
@@ -37,9 +37,9 @@ identifier `com.sophos.endpoint.scanextension` and force-killing any matches.
 
 The Homebrew formula installs that script as the `sophos-killer` executable. The
 formula defines a Homebrew service with `require_root true` so Homebrew prompts
-users toward `sudo brew services start sophos-killer`. The service runs the
-installed executable from Homebrew's stable `opt_bin` path and uses
-`keep_alive true` so launchd restarts it if it exits unexpectedly.
+users toward `sudo brew services start picone/sophos-killer/sophos-killer`. The
+service runs the installed executable from Homebrew's stable `opt_bin` path and
+uses `keep_alive true` so launchd restarts it if it exits unexpectedly.
 
 ## Process Handling
 
