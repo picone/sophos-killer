@@ -43,9 +43,9 @@ class SophosKiller < Formula
 
     with_env(
       "SOPHOS_KILLER_RUN_ONCE" => "1",
-      "SOPHOS_KILLER_PGREP" => pgrep.to_s,
-      "SOPHOS_KILLER_KILL" => kill.to_s,
-      "SOPHOS_KILLER_DATE" => date.to_s,
+      "SOPHOS_KILLER_PGREP"     => pgrep.to_s,
+      "SOPHOS_KILLER_KILL"      => kill.to_s,
+      "SOPHOS_KILLER_DATE"      => date.to_s,
     ) do
       system bin/"sophos-killer"
     end
