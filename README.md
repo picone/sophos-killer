@@ -13,7 +13,7 @@ tapping it:
 
 ```sh
 brew tap picone/sophos-killer https://github.com/picone/sophos-killer
-brew install sophos-killer
+brew install picone/sophos-killer/sophos-killer
 ```
 
 If this tap is later published as `picone/homebrew-sophos-killer`, the tap step
@@ -28,20 +28,20 @@ brew tap picone/sophos-killer
 The service needs root because it kills a root-owned Sophos process:
 
 ```sh
-sudo brew services start sophos-killer
+sudo brew services start picone/sophos-killer/sophos-killer
 ```
 
 Stop or restart it with:
 
 ```sh
-sudo brew services stop sophos-killer
-sudo brew services restart sophos-killer
+sudo brew services stop picone/sophos-killer/sophos-killer
+sudo brew services restart picone/sophos-killer/sophos-killer
 ```
 
 Check service state with:
 
 ```sh
-sudo brew services list
+sudo brew services info picone/sophos-killer/sophos-killer
 ```
 
 ## Logs
@@ -57,15 +57,15 @@ $(brew --prefix)/var/log/sophos-killer.err.log
 
 ```sh
 brew update
-brew upgrade sophos-killer
-sudo brew services restart sophos-killer
+brew upgrade picone/sophos-killer/sophos-killer
+sudo brew services restart picone/sophos-killer/sophos-killer
 ```
 
 ## Uninstall
 
 ```sh
-sudo brew services stop sophos-killer
-brew uninstall sophos-killer
+sudo brew services stop picone/sophos-killer/sophos-killer
+brew uninstall picone/sophos-killer/sophos-killer
 brew untap picone/sophos-killer
 ```
 

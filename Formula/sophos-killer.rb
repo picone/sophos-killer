@@ -7,7 +7,6 @@ class SophosKiller < Formula
       branch:   "main",
       revision: "18d2945e0aff4206e8db2d15e52a50d29edb1b61"
   version "0.1.1"
-  license "MIT"
 
   def install
     bin.install "bin/sophos-killer"
