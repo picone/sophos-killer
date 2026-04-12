@@ -32,8 +32,8 @@ tap shortcut, which would look for `picone/homebrew-sophos-killer`.
 ## Architecture
 
 Use a simple shell script as the runtime program. The script loops forever, once
-per second, searching for processes with the exact executable name
-`com.sophos.endpoint.scanextension` and force-killing any matches.
+per second, searching the full process argument list for the literal bundle
+identifier `com.sophos.endpoint.scanextension` and force-killing any matches.
 
 The Homebrew formula installs that script as the `sophos-killer` executable. The
 formula defines a Homebrew service with `require_root true` so Homebrew prompts
@@ -45,8 +45,8 @@ installed executable from Homebrew's stable `opt_bin` path and uses
 
 The script should use macOS system tools only:
 
-- `/usr/bin/pgrep -x com.sophos.endpoint.scanextension` to find exact-name
-  matches.
+- `/usr/bin/pgrep -f` with the bundle identifier escaped so the literal
+  `com.sophos.endpoint.scanextension` string matches process arguments exactly.
 - `/bin/kill -9` to force-kill every matching PID. The script must not attempt a
   graceful termination first.
 - `/bin/sleep 1` between iterations.

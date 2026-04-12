@@ -17,8 +17,13 @@ log() {
   printf '%s %s\n' "$(timestamp)" "$*"
 }
 
+escaped_target_process() {
+  printf '%s\n' "$TARGET_PROCESS" | sed 's/[][\\.^$*+?(){}|]/\\&/g'
+}
+
 kill_matches() {
-  pids=$("$PGREP_BIN" -x "$TARGET_PROCESS" 2>/dev/null)
+  escaped_target=$(escaped_target_process)
+  pids=$("$PGREP_BIN" -f "$escaped_target" 2>/dev/null)
   status=$?
   if [ "$status" -eq 1 ]; then
     return 0
