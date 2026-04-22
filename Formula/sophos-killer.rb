@@ -30,13 +30,13 @@ class SophosKiller < Formula
 
     pgrep.write <<~SH
       #!/bin/sh
-      printf '%s\\n' "\\$*" > "#{pgrep_log}"
+      printf '%s\\n' "$*" > "#{pgrep_log}"
       printf '4242\\n'
     SH
 
     kill.write <<~SH
       #!/bin/sh
-      printf '%s\\n' "\\$*" >> "#{kill_log}"
+      printf '%s\\n' "$*" >> "#{kill_log}"
     SH
 
     date.write <<~SH
@@ -55,7 +55,7 @@ class SophosKiller < Formula
       system bin/"sophos-killer"
     end
 
-    assert_equal "-f -x com\\\\.sophos\\\\.endpoint\\\\.scanextension\n", pgrep_log.read
+    assert_equal "-f -x com\\.sophos\\.endpoint\\.scanextension\n", pgrep_log.read
     assert_equal "-9 4242\n", kill_log.read
   end
 end
